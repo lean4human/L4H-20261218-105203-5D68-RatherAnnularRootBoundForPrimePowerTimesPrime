@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-105203-5D68-RatherAnnularRootBoundForPrimePowerTimesPrime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4178c8db7fc4fb5ab340eacf37e289cf33e58cd370a03c35ed30a79110c35d05",
+      "source": {
+        "revision": "974d2d567f1a80a6f7cf665832963906cc56a967",
+        "path": "README.md",
+        "sha256": "09ac804946e61539a02ee2509303cdc225260548740004270a0d0a01884041ca",
+        "authors": [
+          "Bilal Ahmad Rather"
+        ],
+        "locator": "arXiv:2606.04789v2, Section 3, Remark 3.6, p. 13, first question extending Theorem 3.3, pp. 10–11.",
+        "prior_credit": "Bilal Ahmad Rather posed the annular extension in Remark 3.6. At Trureturing commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d the declaration RatherAnnulus.independence_roots_annulus states both strict bounds for every nonexceptional complex root on the full native zero-divisor graph, for every ordered pair of primes and every exponent at least three. The proof applies the inner and outer nonvanishing estimates to the same shifted root and excludes both boundary circles. The separate coefficient log-concavity question in Remark 3.6 has its own scope and remains open in the supplied source note. The transfer to the precise publication target awaits verification."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every pair of primes $p<q$ and every integer $h\\ge 3$, let $G=\\Gamma(\\mathbb{Z}/(p^h q)\\mathbb{Z})$ and let $I(G,X)$ be its independence polynomial. Does every complex root $x\\ne -1$ of $I(G,X)$ satisfy the following strict annular bound?\n\n$$\n\\frac{1}{2}<|1+x|<2.\n$$",
+          "title": "Does Rather’s annular root bound extend to zero-divisor graphs for a prime power times a prime?",
+          "value": "The precise statement extends the annulus from exponent two to every larger integer exponent, keeping the original graph and generating function of all independent sets. Formalization makes the exclusion of minus one and both strict boundary inequalities explicit and checkable throughout the unbounded family."
+        },
+        "zh": {
+          "statement": "对于任意素数 $p<q$ 及任意整数 $h\\ge 3$，令 $G=\\Gamma(\\mathbb{Z}/(p^h q)\\mathbb{Z})$，并记其独立多项式为 $I(G,X)$。$I(G,X)$ 的每个满足 $x\\ne -1$ 的复根 $x$ 是否都满足以下严格的环域界？\n\n$$\n\\frac{1}{2}<|1+x|<2.\n$$",
+          "title": "Rather 的环域根界能否推广到模数为素数幂与另一素数之积的零因子图？",
+          "value": "精确陈述将指数为二时的环域界推广至所有更大的整数指数，完整保留原始零因子图以及计数所有独立集的生成函数。形式化使排除负一这一例外以及两条边界对应的严格不等式，在整个无界参数族中都明确可检验。"
+        }
+      }
+    }
+  }
 }
