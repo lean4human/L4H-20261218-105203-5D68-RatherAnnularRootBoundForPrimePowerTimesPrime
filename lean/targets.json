@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "4178c8db7fc4fb5ab340eacf37e289cf33e58cd370a03c35ed30a79110c35d05",
       "source": {
-        "revision": "974d2d567f1a80a6f7cf665832963906cc56a967",
+        "revision": "1fd593a92b93af94ce7f4b5a1bb1b3fd64cb2db1",
         "path": "README.md",
-        "sha256": "09ac804946e61539a02ee2509303cdc225260548740004270a0d0a01884041ca",
+        "sha256": "db54d120d461e6473f5a17d5e41db32750746db6b810f65db38e37c8e562c6ce",
         "authors": [
           "Bilal Ahmad Rather"
         ],
