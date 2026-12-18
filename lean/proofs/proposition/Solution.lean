@@ -17,5 +17,7 @@ private theorem ratherGraphEval_eq (p q h : ℕ) [NeZero (p ^ h * q)] (x : ℂ) 
 
 theorem wishpool_solution : wishpool_target_prop := by
   intro p q h hp hq hpq hh x hx hroot
+  letI : NeZero (p ^ h * q) :=
+    ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero⟩
   exact RatherAnnulus.independence_roots_annulus p q h hp hq hpq hh x hx
     ((ratherGraphEval_eq p q h x).symm.trans hroot)
