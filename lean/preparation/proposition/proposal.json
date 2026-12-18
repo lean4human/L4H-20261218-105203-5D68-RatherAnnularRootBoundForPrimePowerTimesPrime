@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of primes $p<q$ and every integer $h\\ge 3$",
+      "id": "ordered-primes-and-exponent-en",
+      "lean_fragment": "  ∀ (p q h : ℕ) (hp : p.Prime) (hq : q.Prime),\n    p < q → 3 ≤ h →\n      letI : NeZero (p ^ h * q) :=\n        ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对于任意素数 $p<q$ 及任意整数 $h\\ge 3$",
+      "id": "ordered-primes-and-exponent-zh",
+      "lean_fragment": "  ∀ (p q h : ℕ) (hp : p.Prime) (hq : q.Prime),\n    p < q → 3 ≤ h →\n      letI : NeZero (p ^ h * q) :=\n        ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $R=\\mathbb{Z}/(p^h q)\\mathbb{Z}$. The vertex set of $G=\\Gamma(R)$ consists of the nonzero residues $u\\in R$ such that there is a nonzero $v\\in R$ with $uv=0$. Two distinct vertices are adjacent exactly when their product is zero.",
+      "id": "native-vertices-and-edges-en",
+      "lean_fragment": "abbrev RatherAnnulusTarget.Vertex (R : Type*) [CommRing R] :=\n  {x : R // x ≠ 0 ∧ ∃ y : R, y ≠ 0 ∧ x * y = 0}\n\ndef RatherAnnulusTarget.graph (R : Type*) [CommRing R] :\n    SimpleGraph (RatherAnnulusTarget.Vertex R) where\n  Adj u v := u ≠ v ∧ u.1 * v.1 = 0\n  symm := ⟨by\n    rintro u v ⟨hne, hmul⟩\n    exact ⟨hne.symm, by simpa [mul_comm] using hmul⟩⟩\n  loopless := ⟨by intro u h; exact h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $R=\\mathbb{Z}/(p^h q)\\mathbb{Z}$。图 $G=\\Gamma(R)$ 的顶点是所有满足下述条件的非零剩余类 $u\\in R$：存在非零的 $v\\in R$ 使得 $uv=0$。两个不同顶点相邻当且仅当它们的乘积为零。",
+      "id": "native-vertices-and-edges-zh",
+      "lean_fragment": "abbrev RatherAnnulusTarget.Vertex (R : Type*) [CommRing R] :=\n  {x : R // x ≠ 0 ∧ ∃ y : R, y ≠ 0 ∧ x * y = 0}\n\ndef RatherAnnulusTarget.graph (R : Type*) [CommRing R] :\n    SimpleGraph (RatherAnnulusTarget.Vertex R) where\n  Adj u v := u ≠ v ∧ u.1 * v.1 = 0\n  symm := ⟨by\n    rintro u v ⟨hne, hmul⟩\n    exact ⟨hne.symm, by simpa [mul_comm] using hmul⟩⟩\n  loopless := ⟨by intro u h; exact h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An independent set is a subset of the full vertex set containing no adjacent pair. The independence polynomial counts all independent sets, including the empty set:\n$$\nI(G,X)=\\sum_{\\substack{S\\subseteq V(G)\\\\S\\text{ independent}}}X^{|S|}\n=\\sum_{k=0}^{\\alpha(G)}s_k(G)X^k,\n$$\nwhere $s_k(G)$ counts independent sets of size $k$ and $\\alpha(G)$ is the independence number.",
+      "id": "all-independent-subsets-en",
+      "lean_fragment": "noncomputable def RatherAnnulusTarget.graphPolynomial (n : ℕ) [NeZero n] :\n    Polynomial ℤ := by\n  classical\n  letI : Fintype (RatherAnnulusTarget.Vertex (ZMod n)) := Fintype.ofFinite _\n  let subsets := (Finset.univ : Finset (RatherAnnulusTarget.Vertex (ZMod n))).powerset.filter\n    (fun S => (RatherAnnulusTarget.graph (ZMod n)).IsIndepSet (S : Set _))\n  exact subsets.sum (fun S => (Polynomial.X : Polynomial ℤ) ^ S.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "独立集是全体顶点的子集，其中任意两个不同顶点均不相邻。独立多项式计数所有独立集，包括空集：\n$$\nI(G,X)=\\sum_{\\substack{S\\subseteq V(G)\\\\S\\text{ 为独立集}}}X^{|S|}\n=\\sum_{k=0}^{\\alpha(G)}s_k(G)X^k,\n$$\n其中 $s_k(G)$ 为大小为 $k$ 的独立集数目，$\\alpha(G)$ 为图的独立数。",
+      "id": "all-independent-subsets-zh",
+      "lean_fragment": "noncomputable def RatherAnnulusTarget.graphPolynomial (n : ℕ) [NeZero n] :\n    Polynomial ℤ := by\n  classical\n  letI : Fintype (RatherAnnulusTarget.Vertex (ZMod n)) := Fintype.ofFinite _\n  let subsets := (Finset.univ : Finset (RatherAnnulusTarget.Vertex (ZMod n))).powerset.filter\n    (fun S => (RatherAnnulusTarget.graph (ZMod n)).IsIndepSet (S : Set _))\n  exact subsets.sum (fun S => (Polynomial.X : Polynomial ℤ) ^ S.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every complex root $x\\ne -1$ of $I(G,X)$",
+      "id": "complex-nonexceptional-roots-en",
+      "lean_fragment": "      ∀ x : ℂ, x ≠ -1 →\n        Polynomial.eval₂ (Int.castRingHom ℂ) x\n          (RatherAnnulusTarget.graphPolynomial (p ^ h * q)) = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$I(G,X)$ 的每个满足 $x\\ne -1$ 的复根 $x$",
+      "id": "complex-nonexceptional-roots-zh",
+      "lean_fragment": "      ∀ x : ℂ, x ≠ -1 →\n        Polynomial.eval₂ (Int.castRingHom ℂ) x\n          (RatherAnnulusTarget.graphPolynomial (p ^ h * q)) = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every complex root $x\\ne -1$ of $I(G,X)$ satisfy the following strict annular bound?\n\n$$\n\\frac{1}{2}<|1+x|<2.\n$$",
+      "id": "strict-annular-bounds-en",
+      "lean_fragment": "        (1 / 2 : ℝ) < ‖1 + x‖ ∧ ‖1 + x‖ < 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$I(G,X)$ 的每个满足 $x\\ne -1$ 的复根 $x$ 是否都满足以下严格的环域界？\n\n$$\n\\frac{1}{2}<|1+x|<2.\n$$",
+      "id": "strict-annular-bounds-zh",
+      "lean_fragment": "        (1 / 2 : ℝ) < ‖1 + x‖ ∧ ‖1 + x‖ < 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1fd593a92b93af94ce7f4b5a1bb1b3fd64cb2db1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states both strict radius bounds for each nonexceptional complex root of the independence polynomial on the full zero-divisor graph of the residue ring. It defines that polynomial by counting every independent vertex subset, including the empty set.",
+      "credit": "Bilal Ahmad Rather posed the annular extension in Combinatorial and analytic aspects of independence polynomials of zero divisor graphs, arXiv:2606.04789v2 (9 December 2026), §3, Remark 3.6, p. 13, extending Theorem 3.3, pp. 10–11. The fixed prior Lean proof is RatherAnnulus.independence_roots_annulus at Trureturing commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d. https://arxiv.org/abs/2606.04789v2 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/ZeroDivisor/RatherAnnulus.lean#L98-L110",
+      "motivation": "Theorem 3.3 places the nonexceptional roots in an open annulus for exponent two. Remark 3.6 asks whether the same bound holds for every exponent of at least three.",
+      "statement": "For every pair of primes $p<q$ and every integer $h\\ge 3$, let $G=\\Gamma(\\mathbb{Z}/(p^h q)\\mathbb{Z})$ and let $I(G,X)$ be its independence polynomial. Does every complex root $x\\ne -1$ of $I(G,X)$ satisfy the following strict annular bound?\n\n$$\n\\frac{1}{2}<|1+x|<2.\n$$",
+      "title": "Does Rather’s annular root bound extend to zero-divisor graphs for a prime power times a prime?"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求剩余类环完整零因子图的独立多项式的每个非例外复根都满足两侧严格半径界。多项式对所有独立顶点子集计数，包括空集。",
+      "credit": "Bilal Ahmad Rather 在《Combinatorial and analytic aspects of independence polynomials of zero divisor graphs》arXiv:2606.04789v2（2026 年 12 月 9 日）第 3 节第 13 页注记 3.6 提出这一环域问题，推广第 10–11 页的定理 3.3。此前的固定 Lean 证明是 Trureturing 提交 f756fd7a6fd9869b09ad875b9114a42b6a8d663d 中的 RatherAnnulus.independence_roots_annulus。https://arxiv.org/abs/2606.04789v2 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/ZeroDivisor/RatherAnnulus.lean#L98-L110",
+      "motivation": "定理 3.3 将指数为二时的非例外根限制在一个开环域内。注记 3.6 询问同一个环域界对所有至少为三的指数是否成立。",
+      "statement": "对于任意素数 $p<q$ 及任意整数 $h\\ge 3$，令 $G=\\Gamma(\\mathbb{Z}/(p^h q)\\mathbb{Z})$，并记其独立多项式为 $I(G,X)$。$I(G,X)$ 的每个满足 $x\\ne -1$ 的复根 $x$ 是否都满足以下严格的环域界？\n\n$$\n\\frac{1}{2}<|1+x|<2.\n$$",
+      "title": "Rather 的环域根界能否推广到模数为素数幂与另一素数之积的零因子图？"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-105203-5D68-RatherAnnularRootBoundForPrimePowerTimesPrime",
+  "review_scope": {
+    "boundary_cases": "The smallest prime pair and h = 3 are included. The exceptional point x = −1 is excluded. Both circles |1 + x| = 1/2 and |1 + x| = 2 are outside the open annulus.\n\n包括最小素数对和 h = 3。排除特殊点 x = −1。两条边界圆 |1 + x| = 1/2 与 |1 + x| = 2 均在开环域之外。",
+    "correspondence": {
+      "conclusion": "For the same root x the target requires (1/2 : ℝ) < ‖1 + x‖ and ‖1 + x‖ < 2.\n\n目标要求同一个根 x 同时满足 1/2 < |1 + x| 和 |1 + x| < 2。",
+      "correspondence": "The matching English and Chinese clauses are literal manuscript substrings. The graph constructors have equal vertex predicates and adjacency, the powersets are taken on the same full vertex domain, and multiplication of constant polynomial weights gives the target's monomials. An equality of polynomials gives equality after complex evaluation.\n\n对应的中英文条款均逐字摘自稿件。两种图的顶点条件和邻接相同，幂集取自同一个完整顶点域，各顶点相同的多项式权重相乘恰好得到目标中的单项式。多项式相等推出复数求值相等。",
+      "definitions": "Sections 1–2 define the zero-divisor graph on all nonzero zero divisors with distinct zero-product edges and the independence polynomial by all independent subsets, counted by cardinality. The manuscript and Target.lean use these definitions in the residue ring modulo p^h q.\n\n第 1–2 节将全体非零零因子作为顶点，以不同顶点的零乘积定义邻接，并按所有独立子集的大小定义独立多项式。稿件与 Target.lean 将这些定义用于模 p^h q 的剩余类环。",
+      "hypotheses": "Both languages and Lean cover every ordered prime pair p < q, every integer exponent h ≥ 3, and every complex root other than −1.\n\n两种语言及 Lean 均覆盖所有满足 p < q 的素数对、每个整数指数 h ≥ 3，以及除 −1 以外的每个复根。",
+      "reviewer": "site-review-GI3Uc7J-_eXQrEFLbH75M7YTi_qkhUuyvLlXaxe0_No",
+      "scope": "The registered proposition covers the annular question for h ≥ 3. Theorem 3.2's log-concavity extension is the other question in Remark 3.6. Theorem 3.5's multiplicity formula explains the exceptional root. The fixed Trureturing theorem addresses the annular proposition.\n\n登记命题覆盖 h ≥ 3 的环域问题。注记 3.6 中另一问题是推广定理 3.2 的对数凹性。定理 3.5 的重数公式说明了特殊根。固定版本的 Trureturing 定理证明环域命题。",
+      "source_statement": "The source is Rather's annular extension question in §3, Remark 3.6, p. 13. Theorem 3.3 on pp. 10–11 specifies the complex roots, the excluded point and the open annulus for h = 2. https://arxiv.org/abs/2606.04789v2\n\n题目对应 Rather 第 3 节第 13 页注记 3.6 的环域推广问题。第 10–11 页定理 3.3 规定了 h = 2 时的复根范围、排除点和开环域。https://arxiv.org/abs/2606.04789v2"
+    },
+    "dependencies": "Target.lean imports Mathlib. At f756fd7a6fd9869b09ad875b9114a42b6a8d663d, Support.Vertex and Support.graph match the target's vertex and edge definitions. The pinned configurations, partition and independencePolynomial give the same polynomial on univ. RatherAnnulus.graph_sparse_identity turns the exact evaluation into the shifted expression using RatherCRT.independencePolynomial_primePower_mul_prime. The theorem then uses shifted_nonzero_inner and shifted_nonzero_outer on the same root. This review checked the stated transfer from the named source files. Kernel verification and formal admission are separate site steps. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/ZeroDivisor/RatherProblemOne.lean#L44-L52 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/StatisticalMechanics/HardCore/IndependentPartitionDeletion.lean#L21-L28 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/StatisticalMechanics/HardCore/IndependentPartitionDeletion.lean#L158-L169 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/ZeroDivisor/RatherAnnulus.lean#L51-L110\n\nTarget.lean 导入 Mathlib。在提交 f756fd7a6fd9869b09ad875b9114a42b6a8d663d 中，Support.Vertex 和 Support.graph 与目标的顶点及边定义一致。固定版本的 configurations、partition 和 independencePolynomial 在 univ 上给出同一个多项式。RatherAnnulus.graph_sparse_identity 使用 RatherCRT.independencePolynomial_primePower_mul_prime，将准确的求值化为平移表达式。随后定理对同一个根应用 shifted_nonzero_inner 和 shifted_nonzero_outer。本次审查依据指定文件核对了命题的对应关系。内核验证和正式准入由站点流程执行。https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/ZeroDivisor/RatherProblemOne.lean#L44-L52 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/StatisticalMechanics/HardCore/IndependentPartitionDeletion.lean#L21-L28 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/StatisticalMechanics/HardCore/IndependentPartitionDeletion.lean#L158-L169 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/ZeroDivisor/RatherAnnulus.lean#L51-L110",
+    "domains": "p and q are natural primes. The natural exponents with 3 ≤ h exhaust the integer exponents in the question. Coefficients are integers embedded into ℂ, and the complex norm is real-valued.\n\np、q 为自然数中的素数。3 ≤ h 的自然数指数覆盖原题中全部整数指数。整数系数嵌入 ℂ，复数范数取实数值。",
+    "nonvacuity": "The instance (p,q,h) = (2,3,3) is allowed. In general the full graph has an independent set of (q−1)p^(h−1) vertices given by multiples of p coprime to q, so its polynomial has degree at least that large. Theorem 3.5 gives multiplicity (p−1)p^(h−1) at −1, strictly below that degree. The fundamental theorem of algebra then gives a nonexceptional complex root.\n\n(p,q,h) = (2,3,3) 满足假设。一般地，所有被 p 整除且与 q 互素的顶点组成大小为 (q−1)p^(h−1) 的独立集，所以多项式次数至少为这个数。定理 3.5 给出的 −1 重数为 (p−1)p^(h−1)，严格小于该次数。由代数基本定理可知存在非特殊复根。",
+    "preparer": "site-publication-1fd593a92b93af94ce7f4b5a1bb1b3fd64cb2db1",
+    "reviewer": "site-review-GI3Uc7J-_eXQrEFLbH75M7YTi_qkhUuyvLlXaxe0_No",
+    "source_sha256": "db54d120d461e6473f5a17d5e41db32750746db6b810f65db38e37c8e562c6ce",
+    "target_digest": "4178c8db7fc4fb5ab340eacf37e289cf33e58cd370a03c35ed30a79110c35d05"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bilal Ahmad Rather"
+    ],
+    "locator": "arXiv:2606.04789v2, Section 3, Remark 3.6, p. 13, first question extending Theorem 3.3, pp. 10–11.",
+    "path": "README.md",
+    "prior_credit": "Bilal Ahmad Rather posed the annular extension in Remark 3.6. At Trureturing commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d the declaration RatherAnnulus.independence_roots_annulus states both strict bounds for every nonexceptional complex root on the full native zero-divisor graph, for every ordered pair of primes and every exponent at least three. The proof applies the inner and outer nonvanishing estimates to the same shifted root and excludes both boundary circles. The separate coefficient log-concavity question in Remark 3.6 has its own scope and remains open in the supplied source note. The transfer to the precise publication target awaits verification.",
+    "revision": "1fd593a92b93af94ce7f4b5a1bb1b3fd64cb2db1",
+    "sha256": "db54d120d461e6473f5a17d5e41db32750746db6b810f65db38e37c8e562c6ce"
+  },
+  "source_digest": "db54d120d461e6473f5a17d5e41db32750746db6b810f65db38e37c8e562c6ce",
+  "sources": {
+    "README.md": {
+      "sha256": "db54d120d461e6473f5a17d5e41db32750746db6b810f65db38e37c8e562c6ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev RatherAnnulusTarget.Vertex (R : Type*) [CommRing R] :=\n  {x : R // x ≠ 0 ∧ ∃ y : R, y ≠ 0 ∧ x * y = 0}\n\ndef RatherAnnulusTarget.graph (R : Type*) [CommRing R] :\n    SimpleGraph (RatherAnnulusTarget.Vertex R) where\n  Adj u v := u ≠ v ∧ u.1 * v.1 = 0\n  symm := ⟨by\n    rintro u v ⟨hne, hmul⟩\n    exact ⟨hne.symm, by simpa [mul_comm] using hmul⟩⟩\n  loopless := ⟨by intro u h; exact h.1 rfl⟩\n\nnoncomputable def RatherAnnulusTarget.graphPolynomial (n : ℕ) [NeZero n] :\n    Polynomial ℤ := by\n  classical\n  letI : Fintype (RatherAnnulusTarget.Vertex (ZMod n)) := Fintype.ofFinite _\n  let subsets := (Finset.univ : Finset (RatherAnnulusTarget.Vertex (ZMod n))).powerset.filter\n    (fun S => (RatherAnnulusTarget.graph (ZMod n)).IsIndepSet (S : Set _))\n  exact subsets.sum (fun S => (Polynomial.X : Polynomial ℤ) ^ S.card)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p q h : ℕ) (hp : p.Prime) (hq : q.Prime),\n    p < q → 3 ≤ h →\n      letI : NeZero (p ^ h * q) :=\n        ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero⟩\n      ∀ x : ℂ, x ≠ -1 →\n        Polynomial.eval₂ (Int.castRingHom ℂ) x\n          (RatherAnnulusTarget.graphPolynomial (p ^ h * q)) = 0 →\n        (1 / 2 : ℝ) < ‖1 + x‖ ∧ ‖1 + x‖ < 2\n",
+    "state": "preparing",
+    "target_digest": "4178c8db7fc4fb5ab340eacf37e289cf33e58cd370a03c35ed30a79110c35d05"
+  },
+  "target_id": "proposition"
+}

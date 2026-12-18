@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case h = 3 and the smallest prime pair p = 2, q = 3 are included. The h = 2 result is in Theorem 3.3.",
+      "clause": "ordered-primes-and-exponent-en",
+      "conclusion": "The conclusion applies under these hypotheses for every such triple.",
+      "definitions": "Nat.Prime implements primality. A natural h with h ≥ 3 represents exactly the stated integer exponents.",
+      "dependencies": "The positivity needed for the modulus comes from hp.ne_zero and hq.ne_zero.",
+      "hypotheses": "Both primes, p < q, and 3 ≤ h are explicit. NeZero for p^h q follows from primality.",
+      "nonvacuity": "The triple (2, 3, 3) meets the hypotheses and gives modulus 24.",
+      "quantifiers": "Universal in the ordered pair p, q and in h.",
+      "scope_and_credit": "Remark 3.6, p. 13, asks about the annular bound of Theorem 3.3, pp. 10–11, for h ≥ 3, with the same prime order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "包括 h = 3 和最小素数对 p = 2、q = 3。h = 2 见定理 3.3。",
+      "clause": "ordered-primes-and-exponent-zh",
+      "conclusion": "结论适用于满足这些假设的每组参数。",
+      "definitions": "Nat.Prime 表示素性。满足 h ≥ 3 的自然数恰好对应题面中的整数指数。",
+      "dependencies": "hp.ne_zero 和 hq.ne_zero 给出构造非零模数所需的非零性。",
+      "hypotheses": "显式要求 p、q 均为素数、p < q、3 ≤ h。模数非零由素性推出。",
+      "nonvacuity": "(2, 3, 3) 满足假设，模数为 24。",
+      "quantifiers": "对有序素数对 p、q 和指数 h 作全称量化。",
+      "scope_and_credit": "原文第 13 页注记 3.6 提出将第 10–11 页定理 3.3 的环域界推广到 h ≥ 3 的问题，并沿用素数的顺序。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded. A vertex with zero square is present when it meets the vertex condition and has no loop.",
+      "clause": "native-vertices-and-edges-en",
+      "conclusion": "The graph contains all nonzero zero divisors and precisely their zero-product edges.",
+      "definitions": "Vertex is the corresponding subtype of ZMod (p^h * q) when instantiated in graphPolynomial. Adj uses inequality and zero product.",
+      "dependencies": "The target graph and the pinned Support.graph have the same vertex predicate and adjacency relation. The proof fields express symmetry and looplessness.",
+      "hypotheses": "The witnesses and adjacency refer to the same residue ring. Adjacency requires distinct vertices.",
+      "nonvacuity": "In modulus 24, 2 and 12 are vertices and are adjacent because 2 × 12 is 0 modulo 24.",
+      "quantifiers": "Every actual nonzero residue is considered, with an existential nonzero annihilator in the same ring.",
+      "scope_and_credit": "This is Rather's Anderson–Livingston graph from Sections 1–2, pp. 2–3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零剩余类被排除。平方为零的元素满足顶点条件时仍在图中，且自身无环。",
+      "clause": "native-vertices-and-edges-zh",
+      "conclusion": "图包含所有非零零因子，以及恰好由不同顶点的零乘积确定的边。",
+      "definitions": "graphPolynomial 将 Vertex 实例化为 ZMod (p^h * q) 的相应子类型。Adj 要求顶点不同且乘积为零。",
+      "dependencies": "目标图和固定版本的 Support.graph 使用相同的顶点条件和邻接关系。证明字段给出对称性和无自环性。",
+      "hypotheses": "零化元和乘积都在同一个剩余类环中取值。邻接要求顶点不同。",
+      "nonvacuity": "模 24 时，2 和 12 都是顶点。因为它们的乘积模 24 为零，所以两者相邻。",
+      "quantifiers": "考察每个实际非零剩余类，在同一个环中量化非零零化元。",
+      "scope_and_credit": "这对应 Rather 原文第 1–2 节第 2–3 页采用的 Anderson–Livingston 零因子图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set gives X^0 = 1. Singletons are independent and all allowed larger sets appear once.",
+      "clause": "all-independent-subsets-en",
+      "conclusion": "The sum has coefficients s_k(G) and degree α(G).",
+      "definitions": "IsIndepSet requires absence of an edge between distinct members. Summing X^S.card over the filtered powerset counts subsets by cardinality.",
+      "dependencies": "In the pinned partition, the product of one X per vertex of S is X^S.card. The full universes coincide by Finset extensionality.",
+      "hypotheses": "Finiteness comes from ZMod with nonzero modulus. The only filter is graph independence.",
+      "nonvacuity": "The empty set and every singleton contribute. For modulus 24 the adjacent pair {2, 12} is excluded by the filter.",
+      "quantifiers": "The powerset of Finset.univ ranges over every subset of the full finite vertex type.",
+      "scope_and_credit": "Rather's Section 2, p. 3, defines the same enumerating polynomial. The pinned generic sum is in IndependentPartitionDeletion.lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集贡献 X^0 = 1。单点集独立，每个满足条件的更大子集恰好出现一次。",
+      "clause": "all-independent-subsets-zh",
+      "conclusion": "所得多项式的系数是 s_k(G)，次数为图的独立数 α(G)。",
+      "definitions": "IsIndepSet 要求不同成员之间无边。对筛选结果求和 X^S.card，按基数对各子集计数。",
+      "dependencies": "固定版本的 partition 对 S 中各顶点取同一个 X 的乘积，所得恰为 X^S.card。两边的全顶点有限集由外延性相等。",
+      "hypotheses": "非零模数下的 ZMod 是有限的。筛选条件仅为图的独立性。",
+      "nonvacuity": "空集及每个单点集均有贡献。模 24 时，相邻的顶点对 {2, 12} 被筛除。",
+      "quantifiers": "Finset.univ 的幂集遍历整个有限顶点类型的每个子集。",
+      "scope_and_credit": "Rather 原文第 2 节第 3 页定义了同一个计数多项式。固定版本的通用求和见 IndependentPartitionDeletion.lean。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = −1 the stated implication has a false premise. Every other complex evaluation equal to zero qualifies.",
+      "clause": "complex-nonexceptional-roots-en",
+      "conclusion": "The root of the full independence polynomial is the same x used in both norm bounds.",
+      "definitions": "Polynomial.eval₂ maps integer coefficients via Int.castRingHom ℂ and substitutes x.",
+      "dependencies": "RatherAnnulus.graphEval is the identical complex evaluation after the graph-polynomial equality.",
+      "hypotheses": "The implication assumes x ≠ −1 and equality of that evaluation to zero.",
+      "nonvacuity": "The independent vertices prime-divisible and coprime to q number (q−1)p^(h−1). Theorem 3.5 gives smaller multiplicity at −1, so the degree ensures a root away from −1.",
+      "quantifiers": "Universal in x over ℂ, covering real and nonreal roots alike.",
+      "scope_and_credit": "Theorem 3.3 supplies the complex domain and the single excluded point. Remark 3.6 extends that annular question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x = −1 时前提不成立。其余复数只要求求值等于零。",
+      "clause": "complex-nonexceptional-roots-zh",
+      "conclusion": "两个模长界使用同一个 x，即完整图独立多项式的根。",
+      "definitions": "Polynomial.eval₂ 经 Int.castRingHom ℂ 嵌入整数系数并代入 x。",
+      "dependencies": "核对两种图多项式相等后，RatherAnnulus.graphEval 给出同一个复数求值。",
+      "hypotheses": "蕴含式以前提 x ≠ −1 及该求值等于零为条件。",
+      "nonvacuity": "被 p 整除且与 q 互素的顶点组成大小为 (q−1)p^(h−1) 的独立集。定理 3.5 给出的 −1 重数更小，故由次数可知存在其他根。",
+      "quantifiers": "对 ℂ 中的 x 作全称量化，实根与非实根都包括在内。",
+      "scope_and_credit": "定理 3.3 给出复数域及唯一排除点。注记 3.6 推广该环域问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The circles of radii 1/2 and 2, centered at −1, are both excluded.",
+      "clause": "strict-annular-bounds-en",
+      "conclusion": "The conjunction gives 1/2 < |1 + x| < 2 with the two given strict inequalities.",
+      "definitions": "The complex norm ‖1 + x‖ is the modulus of the shifted root and is real-valued.",
+      "dependencies": "RatherAnnulus.lean lines 98–110 uses the exact shifted identity, then rules out |1+x| ≤ 1/2 and 2 ≤ |1+x| by nonvanishing.",
+      "hypotheses": "Both sides use exactly the root hypotheses at Target.lean lines 27–29.",
+      "nonvacuity": "The open annulus is nonempty, with |1 + 0| = 1 as a point in its interior. The distinct root existence argument is given in the preceding clause.",
+      "quantifiers": "Both inequalities apply together to each root admitted by the same hypotheses.",
+      "scope_and_credit": "The two radii and their strictness come from Theorem 3.3. The scope for h ≥ 3 comes from the annular question in Remark 3.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "以 −1 为中心、半径分别为 1/2 和 2 的两个边界圆均被排除。",
+      "clause": "strict-annular-bounds-zh",
+      "conclusion": "合取得到 1/2 < |1 + x| < 2，两侧均为严格不等式。",
+      "definitions": "复数范数 ‖1 + x‖ 等于平移后的复数模长，取值为实数。",
+      "dependencies": "RatherAnnulus.lean 第 98–110 行先用平移恒等式，再用非消失定理分别排除 |1+x| ≤ 1/2 和 2 ≤ |1+x|。",
+      "hypotheses": "两个界都使用 Target.lean 第 27–29 行的根条件。",
+      "nonvacuity": "开环域非空，例如 |1 + 0| = 1 落在其内部。根的存在性另见上一条的次数论证。",
+      "quantifiers": "两个不等式同时适用于每个满足相同前提的根。",
+      "scope_and_credit": "两个半径及严格性来自定理 3.3。h ≥ 3 的范围来自注记 3.6 的环域问题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a988ad0c759098f193219595100b8537b1ffd1a65cdc6d02ae256682bb6f2a4",
+  "repository": "lean4human/L4H-20261218-105203-5D68-RatherAnnularRootBoundForPrimePowerTimesPrime",
+  "reviewer_operation": "site-review-GI3Uc7J-_eXQrEFLbH75M7YTi_qkhUuyvLlXaxe0_No",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The arXiv v2 PDF yields the same extracted text as the supplied original. Sections 1–2, pp. 2–3, supply the graph and counting definitions, Theorem 3.3, pp. 10–11, gives the strict annulus for h = 2, and Remark 3.6, p. 13, gives the question for h ≥ 3 by referring to that theorem. Theorem 3.4 identifies the graph for general h and counts all its independent sets. This expands the cross-reference using exactly the ordered primes, the complete native graph, all independent subsets, complex roots other than −1 and the strict inequalities. Both statements and definitions in the corrected manuscript agree with those clauses. GitHub's tree for the frozen commit gives the supplied manuscript and target blobs. Both copies of Target.lean in the topic match the target blob in the previous manuscript revision 974d2d567f1a80a6f7cf665832963906cc56a967. All three supplied prior Lean files match the pinned tree. In the proof, the target's independent-set sum agrees with graphEval by equality of the vertex subtype and adjacency, equality of the full finite domains, and Finset.prod_const. The inner and outer nonvanishing estimates then give both strict inequalities. This is an independent source review by inspection.\n\narXiv v2 PDF 提取所得文本与给定原文一致。第 1–2 节第 2–3 页给出图的定义和计数方式。第 10–11 页定理 3.3 给出 h = 2 的严格环域界。第 13 页注记 3.6 通过引用该定理提出 h ≥ 3 的问题。定理 3.4 给出一般 h 时用的图并计数其所有独立集。展开这些引用后可得到原题的全部条件和结论，即有序素数对、完整的原生零因子图、全部独立子集、除 −1 外的复根和两侧严格不等式。修订稿的中英文题面及定义均与这些条款相符。GitHub 的冻结提交树与给定稿件和目标字节相符。题仓内两份 Target.lean 均与此前稿件提交 974d2d567f1a80a6f7cf665832963906cc56a967 中的目标字节相同。三份给定的先前 Lean 文件也与固定版本相符。证明对应关系来自相同的顶点子类型和邻接、相同的全顶点有限集，以及用 Finset.prod_const 将权重积改写为幂。随后使用内外两个区域的非消失估计，得到两侧严格不等式。本次独立审查通过阅读源码完成。https://arxiv.org/abs/2606.04789v2\n\nOriginal wording at Remark 3.6, p. 13 / 原文第 13 页注记 3.6\n\nRemark 3.6. Theorem 3.5 holds for every h ≥ 2. The annular bound of Theorem 3.3 and\nthe log-concavity result of Theorem 3.2 remain valid only for h = 2. The general formula\nalone does not establish these two assertions for all h, and the corresponding questions for\nh ≥ 3 remain open here.\n\nClosing proof lines at RatherAnnulus.lean 109–110 / RatherAnnulus.lean 第 109–110 行的最后两步\n\n  exact ⟨lt_of_not_ge (fun hsmall => shifted_nonzero_inner hp.two_le hpq hh hy hsmall hshift),\n    lt_of_not_ge (fun hlarge => shifted_nonzero_outer hp hq hpq hh hlarge hshift)⟩\n\nhttps://arxiv.org/abs/2606.04789v2 https://github.com/lean4human/L4H-20261218-105203-5D68-RatherAnnularRootBoundForPrimePowerTimesPrime/blob/1fd593a92b93af94ce7f4b5a1bb1b3fd64cb2db1/README.md https://github.com/lean4human/L4H-20261218-105203-5D68-RatherAnnularRootBoundForPrimePowerTimesPrime/blob/1fd593a92b93af94ce7f4b5a1bb1b3fd64cb2db1/lean/targets/proposition/Target.lean https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/ZeroDivisor/RatherAnnulus.lean#L98-L110",
+  "source_digest": "db54d120d461e6473f5a17d5e41db32750746db6b810f65db38e37c8e562c6ce",
+  "target_id": "proposition"
+}
