@@ -15,9 +15,9 @@ noncomputable def RatherAnnulusTarget.graphPolynomial (n : ℕ) [NeZero n] :
     Polynomial ℤ := by
   classical
   letI : Fintype (RatherAnnulusTarget.Vertex (ZMod n)) := Fintype.ofFinite _
-  let subsets := (Finset.univ : Finset (RatherAnnulusTarget.Vertex (ZMod n))).powerset.filter
-    (fun S => (RatherAnnulusTarget.graph (ZMod n)).IsIndepSet (S : Set _))
-  exact subsets.sum (fun S => (Polynomial.X : Polynomial ℤ) ^ S.card)
+  let subsets : Finset (Finset (RatherAnnulusTarget.Vertex (ZMod n))) := (Finset.univ : Finset (RatherAnnulusTarget.Vertex (ZMod n))).powerset.filter
+    (fun (S : Finset (RatherAnnulusTarget.Vertex (ZMod n))) => (RatherAnnulusTarget.graph (ZMod n)).IsIndepSet (S : Set _))
+  exact Finset.sum subsets (fun S => (Polynomial.X : Polynomial ℤ) ^ Finset.card S)
 
 def wishpool_target_prop : Prop :=
   ∀ (p q h : ℕ) (hp : p.Prime) (hq : q.Prime),

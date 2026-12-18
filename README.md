@@ -29,7 +29,7 @@ Location: arXiv:2606.04789v2, Section 3, Remark 3.6, p. 13, first question exten
 
 Bilal Ahmad Rather posed the annular extension in Remark 3.6. At Trureturing commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d the declaration RatherAnnulus.independence_roots_annulus states both strict bounds for every nonexceptional complex root on the full native zero-divisor graph, for every ordered pair of primes and every exponent at least three. The proof applies the inner and outer nonvanishing estimates to the same shifted root and excludes both boundary circles. The separate coefficient log-concavity question in Remark 3.6 has its own scope and remains open in the supplied source note. The transfer to the precise publication target awaits verification.
 
-Previous manuscript commit: `974d2d567f1a80a6f7cf665832963906cc56a967`
+Previous manuscript commit: `1fd593a92b93af94ce7f4b5a1bb1b3fd64cb2db1`
 
 ## 中文题名
 
